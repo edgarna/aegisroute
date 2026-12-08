@@ -6,6 +6,10 @@ builds:
     binary: aroute
     env:
       - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
     goos: [ windows ]
     goarch: [ amd64 ]
 
@@ -14,6 +18,10 @@ builds:
     binary: aroute-worker
     env:
       - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
     goos: [ linux ]
     goarch: [ amd64, arm64 ]
 

@@ -1,0 +1,13 @@
+*.exe
+dist/
+bin/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+*.pem
+*.key
+configs/local.yaml
+internal/store/sqlcgen/
+openspec/changes/archive/

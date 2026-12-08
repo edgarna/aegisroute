@@ -31,12 +31,12 @@ lanes:
     fallback: "codex_sol"
   review_primary:
     driver: "codex_exec"
-    model: "gpt-6.1-sol"
+    model: "gpt-6.2-sol"
     sandbox: "read-only"
   heavy_gated:
     - "gemini-4-carbon"
     - "agy_swarm"
-    - "gpt-6-astra"
+    - "gpt-6.2-astra"
 
 privacy_guard:
   blocked_patterns_for_free_api:
@@ -45,3 +45,4 @@ privacy_guard:
     - "*credential*"
     - "*.pem"
     - "*.key"
+
