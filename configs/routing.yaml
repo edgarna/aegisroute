@@ -1,0 +1,47 @@
+budget:
+  monthly_api_cap_usd: 15.00
+  single_gpu_job_cap_usd: 2.00
+  openrouter_free_daily_cap: 950
+
+compliance:
+  allow_oauth_extraction: false
+  block_agy_custom_agent_flag: true
+  allow_background_usage_poll: false
+  max_agents_md_lines: 100
+
+deepseek_offpeak:
+  timezone: "UTC"
+  peak_windows_weekdays:
+    - "01:00-04:00"
+    - "06:00-10:00"
+  defer_batch_during_peak: true
+
+lanes:
+  code_primary:
+    driver: "agy_headless"
+    model: "gemini-4-neon"
+    fallback: "codex_sol"
+  quick_primary:
+    driver: "agy_headless"
+    model: "gemini-4-hydrogen"
+    fallback: "codex_luna"
+  design_primary:
+    driver: "agy_headless"
+    model: "claude-sonnet-5.5"
+    fallback: "codex_sol"
+  review_primary:
+    driver: "codex_exec"
+    model: "gpt-6.1-sol"
+    sandbox: "read-only"
+  heavy_gated:
+    - "gemini-4-carbon"
+    - "agy_swarm"
+    - "gpt-6-astra"
+
+privacy_guard:
+  blocked_patterns_for_free_api:
+    - ".env*"
+    - "*secret*"
+    - "*credential*"
+    - "*.pem"
+    - "*.key"

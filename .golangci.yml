@@ -1,0 +1,19 @@
+version: "2"
+
+run:
+  timeout: 3m
+
+linters:
+  default: standard
+  enable:
+    - gosec
+    - bodyclose
+    - nilerr
+    - revive
+  exclusions:
+    paths:
+      - internal/store/sqlcgen
+
+formatters:
+  enable:
+    - gofmt

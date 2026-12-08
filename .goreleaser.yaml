@@ -1,0 +1,21 @@
+version: 2
+
+builds:
+  - id: aroute
+    main: ./cmd/aroute
+    binary: aroute
+    env:
+      - CGO_ENABLED=0
+    goos: [ windows ]
+    goarch: [ amd64 ]
+
+  - id: aroute-worker
+    main: ./cmd/aroute-worker
+    binary: aroute-worker
+    env:
+      - CGO_ENABLED=0
+    goos: [ linux ]
+    goarch: [ amd64, arm64 ]
+
+archives:
+  - formats: [ zip ]
